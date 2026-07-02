@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odonto Premium | Excelência em Odontologia</title>
+    
+    <!-- Google Fonts: Poppins (Títulos) e Inter (Textos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Tailwind CSS para estilização moderna e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        // OBJETO ÚNICO DE CONFIGURAÇÃO (Edite aqui para mudar todo o site!)
+        const clinicData = {
+            name: "Odonto Premium",
+            tagline: "Excelência em Odontologia",
+            logoIcon: "bi-heart-pulse-fill",
+            
+            contact: {
+                phone: "(11) 99999-9999",
+                phoneLink: "tel:+5511999999999",
+                whatsapp: "5541987808436",
+                hours: "Seg a Sex: 8h às 20h | Sáb: 8h às 13h",
+                email: "contato@odontopremium.com.br",
+                address: "Av. Paulista, 1000 - Bela Vista, São Paulo - SP",
+                googleMapsIframe: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.1974751717395!2d-46.6564943!3d-23.5613497!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f9431de2c9776!2sAv.%20Paulista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1719999999999!5m2!1spt-BR!2sbr",
+                social: {
+                    instagram: "https://instagram.com",
+                    facebook: "https://facebook.com",
+                    linkedin: "https://linkedin.com",
+                    youtube: "https://youtube.com"
+                }
+            },
+
+            hero: {
+                googleRating: "★★★★★ 4.9 no Google (500+ Avaliações)",
+                title: "Seu sorriso começa aqui.",
+                description: "Atendimento humanizado, tecnologia moderna e especialistas prontos para cuidar da sua saúde bucal de forma personalizada e indolor.",
+                bgImage: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=2000",
+                featuredImage: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=600",
+                stats: [
+                    { value: "+5.000", label: "Pacientes sorrindo", icon: "bi-heart-fill" },
+                    { value: "100%", label: "Biossegurança", icon: "bi-shield-fill-check" }
+                ],
+                cardEasyBooking: {
+                    title: "Agendamento Fácil",
+                    subtitle: "Confirmado via WhatsApp"
+                },
+                cardTech: {
+                    title: "Tecnologia 3D",
+                    subtitle: "Escaneamento digital"
+                }
+            },
+
+            differentials: {
+                tag: "Por que nos escolher?",
+                title: "Diferenciais que encantam nossos pacientes",
+                items: [
+                    { icon: "bi-shield-fill-check", title: "Biossegurança", desc: "Protocolos rígidos de esterilização e higiene para garantir a sua total proteção durante qualquer procedimento." },
+                    { icon: "bi-cpu", title: "Equipamentos Modernos", desc: "Diagnósticos rápidos, lasers, anestesia computadorizada e recursos digitais de última geração." },
+                    { icon: "bi-people-fill", title: "Atendimento Humanizado", desc: "Ouvimos as suas preocupações e planejamos o tratamento com foco absoluto no seu conforto e bem-estar." },
+                    { icon: "bi-currency-dollar", title: "Condições Facilitadas", desc: "Possuímos diversas opções de parcelamento e credenciamento para viabilizar o seu plano de tratamento." }
+                ]
+            },
+
+            specialties: {
+                tag: "Tratamentos Completos",
+                title: "Nossas Especialidades",
+                desc: "Soluções completas e integradas para todas as necessidades do seu sorriso em um único local.",
+                items: [
+                    { id: "implantes", category: "Implantodontia", title: "Implantes e Próteses", desc: "Recupere a mastigação e a segurança ao sorrir com implantes de alta precisão e próteses fixas super naturais.", image: "https://images.unsplash.com/photo-1468495244123-6c6c332eeece?auto=format&fit=crop&q=80&w=600" },
+                    { id: "ortodontia", category: "Ortodontia", title: "Alinhadores Invisíveis", desc: "Alinhe seus dentes com o conforto e discrição dos aparelhos invisíveis Invisalign e sistemas modernos autoligáveis.", image: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=600" },
+                    { id: "estetica", category: "Estética", title: "Lentes de Contato e Facetas", desc: "Transformações espetaculares de cor e formato com lentes de porcelana ultra-finas e resinas de alta performance.", image: "https://images.unsplash.com/photo-1512223792601-592a9809eed4?auto=format&fit=crop&q=80&w=600" },
+                    { id: "harmonizacao", category: "Face", title: "Harmonização Facial", desc: "Suavize marcas e realce sua beleza natural com toxina botulínica, preenchimentos de ácido hialurônico e bioestimuladores.", image: "https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&q=80&w=600" },
+                    { id: "clareamento", category: "Estética", title: "Clareamento à Laser", desc: "Dentes brancos, brilhantes e rápidos combinando a precisão do consultório com a comodidade do clareamento caseiro.", image: "https://images.unsplash.com/photo-1579684389782-64d84b5e901a?auto=format&fit=crop&q=80&w=600" },
+                    { id: "odontopediatria", category: "Infantil", title: "Odontopediatria", desc: "Prevenção e cuidados com as crianças em um ambiente lúdico, divertido e projetado especialmente para criar conexões saudáveis.", image: "https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&q=80&w=600" }
+                ]
+            },
+
+            about: {
+                tag: "Nossa História",
+                title: "Uma clínica moderna focada no cuidado individualizado",
+                desc1: "Fundada com a premissa de revolucionar o conceito de ida ao dentista, a <strong>Odonto Premium</strong> combina tecnologia pioneira e um ambiente acolhedor. Acreditamos que um sorriso saudável eleva a autoestima e transforma vidas.",
+                desc2: "Nossa equipe participa constantemente de congressos nacionais e internacionais para trazer os materiais mais inovadores e os tratamentos mais seguros do mercado global de odontologia.",
+                image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=600",
+                tabs: {
+                    missao: "Oferecer tratamentos odontológicos de altíssimo padrão por meio de atendimento multidisciplinar humanizado, transformando consultas em experiências prazerosas e seguras.",
+                    visao: "Ser reconhecida nacionalmente como clínica de referência máxima em reabilitação oral e design estético, aliando calor humano com tecnologia pioneira de saúde.",
+                    valores: "Ética, transparência nas propostas clínicas, compromisso científico contínuo com a saúde, biossegurança rigorosa e respeito incondicional à singularidade de cada sorriso."
+                }
+            },
+
+            statsBanner: [
+                { id: "count-pacientes", value: "+5000", label: "Pacientes Atendidos" },
+                { id: "count-anos", value: "15+", label: "Anos de História" },
+                { id: "count-satisfacao", value: "99.8%", label: "Satisfação do Cliente" },
+                { id: "count-profissionais", value: "12+", label: "Especialistas na Clínica" }
+            ],
+
+            team: {
+                tag: "Nosso Time",
+                title: "Profissionais Qualificados",
+                desc: "Nossa equipe conta com especialistas de renome acadêmico altamente focados em sua área de atuação.",
+                members: [
+                    { name: "Dr. Alexandre Ramos", role: "Implantodontista & Diretor Clínico", cro: "CRO-SP 12345", image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=400", instagram: "https://instagram.com", linkedin: "https://linkedin.com" },
+                    { name: "Dra. Beatriz Santos", role: "Ortodontia Estética", cro: "CRO-SP 54321", image: "https://images.unsplash.com/photo-1594824813573-246434de83fb?auto=format&fit=crop&q=80&w=400", instagram: "https://instagram.com", linkedin: "https://linkedin.com" },
+                    { name: "Dr. Gabriel Neves", role: "Estética & Lentes de Porcelana", cro: "CRO-SP 98765", image: "https://images.unsplash.com/photo-1622902047471-96c1b0824219?auto=format&fit=crop&q=80&w=400", instagram: "https://instagram.com", linkedin: "https://linkedin.com" },
+                    { name: "Dra. Juliana Ribeiro", role: "Harmonização Facial", cro: "CRO-SP 67890", image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=400", instagram: "https://instagram.com", linkedin: "https://linkedin.com" }
+                ]
+            },
+
+            beforeAfter: {
+                tag: "Casos Reais",
+                title: "Resultados de Excelência",
+                desc1: "Arraste a barra central do comparador ao lado para ver as transformações estéticas que realizamos em nossa clínica utilizando Lentes de Porcelana e Reabilitação Oral.",
+                desc2: "Trabalhamos de forma milimétrica para desenhar o sorriso que se integra idealmente com as proporções do seu rosto.",
+                interactiveTag: "Arraste para comparar",
+                beforeImage: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&q=80&w=800",
+                afterImage: "https://images.unsplash.com/photo-1507513583111-404506f030e5?auto=format&fit=crop&q=80&w=800"
+            },
+
+            gallery: {
+                tag: "Estrutura",
+                title: "Conheça Nossa Clínica",
+                desc: "Um ambiente planejado para o seu conforto com equipamentos de última geração.",
+                images: [
+                    "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=1200",
+                    "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=1200",
+                    "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=1200",
+                    "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=1200"
+                ]
+            },
+
+            testimonials: {
+                tag: "Opinião Real",
+                title: "Depoimentos dos Pacientes",
+                items: [
+                    { name: "Mariana Souza", role: "Paciente de Lentes de Resina", rating: 5, text: '"Sempre tive muito pânico de dentista, mas a equipe da Odonto Premium mudou totalmente isso. O atendimento é incrivelmente humanizado e amigável. Recomendo muito!"', image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150" },
+                    { name: "Ricardo Antunes", role: "Paciente de Implante", rating: 5, text: '"Perdi dois dentes em um acidente e achei que meu sorriso estivesse condenado. O tratamento com implantes foi super tranquilo, rápido e com recuperação excelente. Valeu cada centavo."', image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=150" },
+                    { name: "Letícia Oliveira", role: "Paciente de Ortodontia Estética", rating: 5, text: '"O sistema de alinhador invisível é incrível. Praticamente ninguém percebeu que eu estava tratando e o resultado final ficou impecável. Clínica extremamente profissional!"', image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=150" }
+                ]
+            },
+
+            faq: {
+                tag: "Tire suas Dúvidas",
+                title: "Dúvidas Frequentes",
+                items: [
+                    { question: "A clínica atende convênios ou planos de saúde?", answer: "Atendemos em formato de livre escolha por meio do sistema de reembolso de convênios, fornecendo toda a documentação necessária para que você receba o valor de volta. Também possuímos parcerias diretas para descontos corporativos. Entre em contato para saber mais sobre as operadoras elegíveis." },
+                    { question: "O clareamento dental deixa os dentes sensíveis?", answer: "A sensibilidade pode ocorrer, mas utilizarmos produtos modernos com agentes dessensibilizantes e combinamos protocolos a laser que diminuem drasticamente esse desconforto. Cada paciente passa por avaliação de sensibilidade antes de iniciar." },
+                    { question: "Quanto tempo dura o tratamento com Invisalign?", answer: "O tempo total varia para cada caso, mas geralmente os alinhadores Invisalign alcançam os resultados planejados até 50% mais rápido do que aparelhos convencionais metálicos, com tratamentos médios durando entre 6 e 12 meses." },
+                    { question: "Os implantes dentários podem ser rejeitados pelo organismo?", answer: "O titânio utilizado nos implantes é um material totalmente biocompatível, o que significa que o organismo não rejeita o implante. O índice de sucesso cirúrgico em nossa clínica é de 98.5%, alcançado através de planejamento digital avançado e materiais importados." }
+                ]
+            },
+
+            blog: {
+                tag: "Artigos Informativos",
+                title: "Odonto Blog",
+                desc: "Dicas de especialistas para manter a sua saúde bucal sempre impecável.",
+                articles: {
+                    invisalign: {
+                        title: "Invisalign vs Aparelho Convencional: Qual o melhor para você?",
+                        category: "Ortodontia Estética",
+                        shortDesc: "Descubra as principais diferenças de conforto, estética e tempo de tratamento entre os sistemas invisíveis e metálicos tradicionais.",
+                        image: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=800",
+                        text: `
+                            <p class="font-bold text-primary">Conforto, beleza e discrição combinados.</p>
+                            <p>Muitos pacientes adiam o alinhamento dos dentes por medo da dor e da estética desagradável dos braquetes metálicos tradicionais. O sistema de alinhadores Invisalign representa uma evolução inovadora na ortodontia.</p>
+                            <p class="mt-2 font-bold text-secondary">Vantagens principais do Invisalign:</p>
+                            <ul class="list-disc pl-5 space-y-1 text-sm mt-1">
+                                <li><strong>Estética invisível:</strong> Ninguém percebe que você está de aparelho nas fotos e no dia a dia.</li>
+                                <li><strong>Higiene perfeita:</strong> São alinhadores móveis. Você os remove para comer, escovar os dentes e usar fio dental perfeitamente.</li>
+                                <li><strong>Velocidade:</strong> Planejamentos digitais precisos reduzem o tempo de tratamento em até 50%.</li>
+                            </ul>
+                            <p class="mt-4">Por outro lado, o aparelho fixo convencional é altamente eficaz para correções ósseas de altíssima complexidade e conta com excelente custo-benefício. Agende uma consulta diagnóstica digital em nossa clínica para descobrirmos a melhor escolha para o seu caso!</p>
+                        `
+                    },
+                    clareamento: {
+                        title: "Clareamento de Consultório vs Clareamento Caseiro",
+                        category: "Estética",
+                        shortDesc: "Quais as reais vantagens de combinar os dois métodos de clareamento para atingir um branco radiante e durável.",
+                        image: "https://images.unsplash.com/photo-1579684389782-64d84b5e901a?auto=format&fit=crop&q=80&w=800",
+                        text: `
+                            <p class="font-bold text-primary font-display text-lg">A verdade sobre dentes brancos e brilhantes.</p>
+                            <p>O sorriso branco é sinal de jovialidade, vitalidade e saúde. Mas qual é a real diferença entre realizar o clareamento diretamente na cadeira do dentista ou utilizar a moldeira em casa?</p>
+                            <p class="mt-4 font-bold text-secondary">O Clareamento de Consultório (Laser):</p>
+                            <p class="text-sm">Oferece resultados extremamente imediatos. Utiliza géis clareadores em altas concentrações que são ativados e catalisados, acelerando a remoção de pigmentações profundas em apenas uma ou duas sessões de uma hora.</p>
+                            <p class="mt-4 font-bold text-secondary">O Clareamento Caseiro supervisionado:</p>
+                            <p class="text-sm">Utiliza um gel de menor concentração distribuído em uma moldeira sob medida. Exige dedicação diária de uso por 2 a 3 semanas. Ele costuma dar um resultado incrivelmente duradouro por agir gradualmente.</p>
+                            <p class="mt-4"><strong>O nosso Segredo:</strong> Na nossa clínica, combinamos o melhor dos dois mundos. Fazemos uma sessão inicial no consultório para dar aquele 'up' instantâneo e fornecemos a moldeira de alta qualidade para o paciente realizar a manutenção e consolidação do tom em casa.</p>
+                        `
+                    },
+                    implantes: {
+                        title: "5 Mitos e Verdades cruciais sobre Implantes Dentários",
+                        category: "Reabilitação Oral",
+                        shortDesc: "Muitos pacientes evitam o implante por medo da cirurgia. Desmistificamos o processo com informações científicas de forma simplificada.",
+                        image: "https://images.unsplash.com/photo-1468495244123-6c6c332eeece?auto=format&fit=crop&q=80&w=800",
+                        text: `
+                            <p class="font-bold text-primary">Não perca mais tempo com vergonha de sorrir.</p>
+                            <p>Perder um dente vai muito além do problema estético. Causa desequilíbrios na mordida, sobrecarrega outros dentes e interfere na digestão. Desmistificamos os mitos mais comuns sobre implantes:</p>
+                            <div class="space-y-3 mt-4 text-sm">
+                                <p><strong>1. 'Dói muito para colocar implante' (MITO):</strong> A cirurgia é totalmente indolor, feita com anestesia localizada avançada. A dor pós-operatória é controlada com analgésicos comuns.</p>
+                                <p><strong>2. 'O corpo pode rejeitar' (MITO):</strong> O titânio é biocompatível, o osso se integra ao implante perfeitamente sem risco de reação imunológica negativa de rejeição.</p>
+                                <p><strong>3. 'Qualquer pessoa pode fazer' (VERDADE):</strong> Havendo saúde sistêmica geral controlada e volume ósseo suficiente (ou possibilidade de enxerto), o implante é altamente recomendado.</p>
+                            </div>
+                        `
+                    }
+                }
+            },
+
+            legal: {
+                politica: {
+                    title: "Política de Privacidade",
+                    date: "Julho de 2026",
+                    text: `
+                        <p class="text-text leading-relaxed font-light">
+                            Na <strong class="clinic-name-placeholder">Odonto Premium</strong>, a privacidade e a segurança dos dados pessoais de nossos pacientes são prioridades fundamentais. Esta Política de Privacidade explica como coletamos, usamos, armazenamos e protegemos suas informações de acordo com a <strong>Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018)</strong>.
+                        </p>
+                        <h3 class="text-xl font-bold text-primary font-display mt-6">1. Coleta de Informações</h3>
+                        <p class="text-text leading-relaxed font-light">
+                            Coletamos dados necessários para a realização do seu prontuário odontológico, faturamento e agendamento de consultas. Isso inclui: Nome, CPF, Data de Nascimento, Telefone/WhatsApp, E-mail, Histórico Clínico de Saúde e Provas de exames de imagens (raios-X, escaneamentos).
+                        </p>
+                        <h3 class="text-xl font-bold text-primary font-display mt-6">2. Uso dos Dados</h3>
+                        <p class="text-text leading-relaxed font-light">
+                            Seus dados pessoais são utilizados exclusivamente para fins de assistência à saúde bucal de forma personalizada, confirmação de horários de consulta, emissão de notas fiscais e envio de conteúdos informativos relevantes do blog (apenas mediante seu consentimento prévio).
+                        </p>
+                        <h3 class="text-xl font-bold text-primary font-display mt-6">3. Compartilhamento e Armazenamento</h3>
+                        <p class="text-text leading-relaxed font-light">
+                            Não vendemos nem compartilhamos seus dados com terceiros para fins de marketing. O acesso a prontuários é restrito aos dentistas e assistentes diretamente envolvidos no seu plano de tratamento. Os dados permanecem seguros em um servidor criptografado.
+                        </p>
+                    `
+                },
+                termos: {
+                    title: "Termos de Uso",
+                    date: "Julho de 2026",
+                    text: `
+                        <p class="text-text leading-relaxed font-light">
+                            Seja bem-vindo ao website oficial da <strong class="clinic-name-placeholder">Odonto Premium</strong>. Ao navegar e interagir com este site, você concorda expressamente em respeitar e cumprir integralmente os termos descritos abaixo.
+                        </p>
+                        <h3 class="text-xl font-bold text-primary font-display mt-6">1. Propriedade Intelectual</h3>
+                        <p class="text-text leading-relaxed font-light">
+                            Todos os textos, fotos de antes e depois de casos reais, vídeos, logotipos e ilustrações contidos neste site pertencem à <span class="clinic-name-placeholder">Odonto Premium</span> e estão protegidos pelas leis de propriedade intelectual vigentes. Qualquer cópia ou reprodução sem autorização prévia por escrito é passível de sanções legais.
+                        </p>
+                        <h3 class="text-xl font-bold text-primary font-display mt-6">2. Agendamentos e Pré-Orçamentos</h3>
+                        <p class="text-text leading-relaxed font-light">
+                            Qualquer solicitação de contato ou pré-agendamento por formulário digital representa apenas uma intenção de agendamento, que deve ser confirmada formalmente por nossa equipe via telefone ou WhatsApp corporativo. Orçamentos finais só são válidos mediante consulta diagnóstica presencial.
+                        </p>
+                        <h3 class="text-xl font-bold text-primary font-display mt-6">3. Responsabilidades</h3>
+                        <p class="text-text leading-relaxed font-light">
+                            Buscamos manter as informações de saúde bucal e blogs sempre corretas e atualizadas. No entanto, nenhum artigo substitui a opinião e diagnóstico de um dentista especialista em consultório físico.
+                        </p>
+                    `
+                }
+            },
+
+            design: {
+                colors: {
+                    primary: '#0B4D8C',
+                    'primary-dark': '#083B69',
+                    secondary: '#19A7CE',
+                    accent: '#27AE60',
+                    background: '#F8FAFC',
+                    text: '#2D3748',
+                    gray: '#718096',
+                    border: '#E2E8F0',
+                    lightBlue: '#E0F2FE'
+                }
+            }
+        };
+
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: clinicData.design.colors,
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'premium': '0 10px 30px -10px rgba(11, 77, 140, 0.15)',
+                        'hover': '0 20px 40px -15px rgba(11, 77, 140, 0.25)',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Estilos e animações customizadas */
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #2D3748;
+            background-color: #F8FAFC;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html, body {
+            overflow-x: hidden;
+        }
+
+        .page-transition {
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+        }
+        .slider-before, .slider-after {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #FFFFFF;
+            cursor: ew-resize;
+            z-index: 10;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        .slider-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background-color: #0B4D8C;
+            border: 3px solid #FFFFFF;
+            color: #FFFFFF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- BARRA SUPERIOR (TOP BAR) -->
+    <div class="bg-primary text-white text-xs md:text-sm py-2 px-4 border-b border-primary-dark transition-all duration-300" id="top-bar">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex flex-wrap justify-center sm:justify-start items-center gap-4 sm:gap-6">
+                <a id="top-phone" href="#" class="hover:text-secondary transition-colors flex items-center gap-2">
+                    <i class="bi bi-telephone-fill text-secondary"></i> <span id="top-phone-text"></span>
+                </a>
+                <a id="top-whatsapp" href="#" target="_blank" class="hover:text-secondary transition-colors flex items-center gap-2">
+                    <i class="bi bi-whatsapp text-green-400"></i> WhatsApp
+                </a>
+                <span class="flex items-center gap-2">
+                    <i class="bi bi-clock-fill text-secondary"></i> <span id="top-hours"></span>
+                </span>
+            </div>
+            <div class="flex items-center gap-4" id="top-socials">
+                <!-- Inserido dinamicamente pelo JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER / MENU DE NAVEGAÇÃO -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-border transition-all duration-300" id="main-header">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#home" onclick="navigateTo('home')" class="flex items-center gap-2 text-primary font-display font-extrabold text-xl md:text-2xl transition-transform hover:scale-105">
+                <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white shadow-premium">
+                    <i class="bi" id="header-logo-icon"></i>
+                </div>
+                <div>
+                    <span class="text-primary" id="header-logo-name-first"></span><span class="text-secondary" id="header-logo-name-second"></span>
+                </div>
+            </a>
+
+            <!-- Navegação Desktop -->
+            <nav class="hidden lg:flex items-center gap-6 xl:gap-8 font-medium">
+                <a href="#home" onclick="navigateTo('home')" class="nav-link text-primary hover:text-secondary transition-colors">Início</a>
+                <a href="#sobre-section" onclick="navigateTo('home', 'sobre-section')" class="nav-link text-text hover:text-primary transition-colors">Sobre</a>
+                <a href="#especialidades-section" onclick="navigateTo('home', 'especialidades-section')" class="nav-link text-text hover:text-primary transition-colors">Especialidades</a>
+                <a href="#equipe-section" onclick="navigateTo('home', 'equipe-section')" class="nav-link text-text hover:text-primary transition-colors">Equipe</a>
+                <a href="#blog" onclick="navigateTo('blog')" class="nav-link text-text hover:text-primary transition-colors">Blog</a>
+                <a href="#contato-section" onclick="navigateTo('home', 'contato-section')" class="nav-link text-text hover:text-primary transition-colors">Contato</a>
+            </nav>
+
+            <!-- Botão de Ação Desktop -->
+            <div class="hidden lg:block">
+                <button onclick="openAppointmentModal()" class="bg-primary hover:bg-primary-dark text-white px-6 py-3 rounded-xl font-semibold transition-all shadow-premium hover:shadow-hover flex items-center gap-2">
+                    <i class="bi bi-calendar-check"></i> Agendar Consulta
+                </button>
+            </div>
+
+            <!-- Botão Menu Mobile -->
+            <button id="mobile-menu-btn" class="lg:hidden text-primary text-2xl focus:outline-none p-2 rounded-lg hover:bg-slate-100" aria-label="Abrir Menu">
+                <i class="bi bi-list" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Menu Lateral Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-border absolute w-full left-0 z-50 shadow-md">
+            <div class="flex flex-col px-6 py-4 space-y-4">
+                <a href="#home" onclick="navigateTo('home'); toggleMobileMenu()" class="text-primary font-semibold py-2 border-b border-slate-50">Início</a>
+                <a href="#sobre-section" onclick="navigateTo('home', 'sobre-section'); toggleMobileMenu()" class="text-text hover:text-primary font-semibold py-2 border-b border-slate-50">Sobre</a>
+                <a href="#especialidades-section" onclick="navigateTo('home', 'especialidades-section'); toggleMobileMenu()" class="text-text hover:text-primary font-semibold py-2 border-b border-slate-50">Especialidades</a>
+                <a href="#equipe-section" onclick="navigateTo('home', 'equipe-section'); toggleMobileMenu()" class="text-text hover:text-primary font-semibold py-2 border-b border-slate-50">Equipe</a>
+                <a href="#blog" onclick="navigateTo('blog'); toggleMobileMenu()" class="text-text hover:text-primary font-semibold py-2 border-b border-slate-50">Blog</a>
+                <a href="#contato-section" onclick="navigateTo('home', 'contato-section'); toggleMobileMenu()" class="text-text hover:text-primary font-semibold py-2 border-b border-slate-50">Contato</a>
+                <button onclick="openAppointmentModal(); toggleMobileMenu()" class="bg-primary hover:bg-primary-dark text-white px-6 py-3 rounded-xl font-semibold transition-all w-full text-center flex items-center justify-center gap-2 shadow-premium">
+                    <i class="bi bi-calendar-check"></i> Agendar Consulta
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- VIEWS / PÁGINAS -->
+    <main class="flex-grow">
+        
+        <!-- PÁGINA PRINCIPAL (HOME) -->
+        <div id="view-home" class="page-transition">
+            
+            <!-- HERO SECTION -->
+            <section class="relative min-h-[90vh] flex items-center bg-gradient-to-r from-primary-dark/95 to-primary/80 text-white py-16 px-4 overflow-hidden">
+                <div class="absolute inset-0 z-0">
+                    <img id="hero-bg-img" src="" alt="Consultório Odontológico Premium" class="w-full h-full object-cover mix-blend-overlay opacity-25 object-center">
+                </div>
+
+                <div class="absolute -top-40 -right-40 w-96 h-96 bg-secondary/30 rounded-full filter blur-3xl"></div>
+                <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-primary/40 rounded-full filter blur-3xl"></div>
+
+                <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10 w-full">
+                    <!-- Conteúdo Esquerdo -->
+                    <div class="lg:col-span-7 flex flex-col justify-center space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 bg-secondary/20 border border-secondary/30 px-4 py-2 rounded-full self-center lg:self-start">
+                            <i class="bi bi-star-fill text-yellow-400"></i>
+                            <span class="text-sm font-semibold tracking-wide" id="hero-google-rating"></span>
+                        </div>
+                        
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-display leading-tight" id="hero-title"></h1>
+                        <p class="text-lg md:text-xl text-slate-100 max-w-2xl mx-auto lg:mx-0 font-light" id="hero-desc"></p>
+
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+                            <button onclick="openAppointmentModal()" class="bg-secondary hover:bg-secondary/90 text-white px-8 py-4 rounded-xl font-bold transition-all transform hover:-translate-y-0.5 shadow-premium flex items-center justify-center gap-2">
+                                <i class="bi bi-calendar-plus-fill"></i> Agendar Consulta
+                            </button>
+                            <a href="#especialidades-section" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white px-8 py-4 rounded-xl font-bold transition-all text-center flex items-center justify-center gap-2 backdrop-blur-sm">
+                                Conheça os Tratamentos
+                            </a>
+                        </div>
+
+                        <!-- Info Rápida -->
+                        <div class="flex flex-wrap justify-center lg:justify-start gap-6 pt-6 border-t border-white/10 mt-6" id="hero-stats-container">
+                            <!-- Inserido dinamicamente pelo JS -->
+                        </div>
+                    </div>
+
+                    <!-- Cartão Flutuante e Banner Direito -->
+                    <div class="lg:col-span-5 relative hidden md:block">
+                        <div class="relative mx-auto max-w-[400px]">
+                            <!-- Moldura de Imagem -->
+                            <div class="rounded-2xl overflow-hidden border-4 border-white/10 shadow-2xl relative">
+                                <img id="hero-featured-img" src="" alt="Dentista Sorrindo" class="w-full h-auto object-cover object-center aspect-[4/5]">
+                            </div>
+
+                            <!-- Cartão Flutuante 1 -->
+                            <div class="absolute -left-10 bottom-1/4 bg-white text-text p-4 rounded-2xl shadow-premium border border-border flex items-center gap-4 animate-bounce" style="animation-duration: 4s;">
+                                <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center text-green-600 text-xl">
+                                    <i class="bi bi-check-circle-fill"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-primary text-sm" id="hero-card-booking-title"></p>
+                                    <p class="text-xs text-gray" id="hero-card-booking-sub"></p>
+                                </div>
+                            </div>
+
+                            <!-- Cartão Flutuante 2 -->
+                            <div class="absolute -right-8 top-12 bg-white text-text p-4 rounded-2xl shadow-premium border border-border flex items-center gap-3">
+                                <div class="flex -space-x-3">
+                                    <img class="w-8 h-8 rounded-full border-2 border-white" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100" alt="Avatar">
+                                    <img class="w-8 h-8 rounded-full border-2 border-white" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100" alt="Avatar">
+                                </div>
+                                <div>
+                                    <p class="font-bold text-sm text-primary" id="hero-card-tech-title"></p>
+                                    <p class="text-xs text-gray" id="hero-card-tech-sub"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DIFERENCIAIS -->
+            <section class="py-16 bg-white px-4">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center max-w-3xl mx-auto mb-12">
+                        <span class="text-secondary font-bold tracking-widest text-sm uppercase block mb-2" id="diffs-tag"></span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold font-display text-primary leading-tight" id="diffs-title"></h2>
+                        <div class="w-20 h-1 bg-secondary mx-auto mt-4 rounded-full"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" id="diffs-container">
+                        <!-- Inserido dinamicamente pelo JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ESPECIALIDADES -->
+            <section id="especialidades-section" class="py-20 bg-background px-4">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center max-w-3xl mx-auto mb-16">
+                        <span class="text-secondary font-bold tracking-widest text-sm uppercase block mb-2" id="specs-tag"></span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold font-display text-primary" id="specs-title"></h2>
+                        <p class="text-gray mt-4" id="specs-desc"></p>
+                        <div class="w-20 h-1 bg-secondary mx-auto mt-4 rounded-full"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="specs-container">
+                        <!-- Inserido dinamicamente pelo JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- SOBRE NÓS -->
+            <section id="sobre-section" class="py-20 bg-white px-4">
+                <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Imagem Esquerda -->
+                    <div class="lg:col-span-5 relative">
+                        <div class="relative max-w-[450px] mx-auto">
+                            <div class="rounded-2xl overflow-hidden shadow-2xl border-4 border-slate-50 relative z-10">
+                                <img id="about-img" src="" alt="Clínica" class="w-full h-auto object-cover aspect-[4/5]">
+                            </div>
+                            <!-- Elemento de Fundo Decorativo -->
+                            <div class="absolute -bottom-6 -left-6 w-full h-full border-4 border-secondary rounded-2xl -z-0"></div>
+                        </div>
+                    </div>
+
+                    <!-- Conteúdo Direito -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <span class="text-secondary font-bold tracking-widest text-sm uppercase block" id="about-tag"></span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold font-display text-primary leading-tight" id="about-title"></h2>
+                        <div class="space-y-4" id="about-descs">
+                            <!-- Inserido dinamicamente pelo JS -->
+                        </div>
+
+                        <!-- Abas de Missão, Visão e Valores -->
+                        <div class="border-b border-border flex gap-6 pt-4" role="tablist">
+                            <button onclick="switchTab('missao')" id="tab-missao" class="tab-btn pb-3 text-primary border-b-2 border-primary font-bold transition-all">Missão</button>
+                            <button onclick="switchTab('visao')" id="tab-visao" class="tab-btn pb-3 text-gray border-b-2 border-transparent hover:text-primary font-bold transition-all">Visão</button>
+                            <button onclick="switchTab('valores')" id="tab-valores" class="tab-btn pb-3 text-gray border-b-2 border-transparent hover:text-primary font-bold transition-all">Valores</button>
+                        </div>
+
+                        <div id="tab-content" class="bg-background p-6 rounded-2xl border border-border min-h-[120px]">
+                            <!-- O JS vai alimentar aqui de forma dinâmica -->
+                        </div>
+
+                        <div>
+                            <button onclick="openAppointmentModal()" class="bg-primary hover:bg-primary-dark text-white px-6 py-3 rounded-xl font-semibold shadow-premium flex items-center gap-2 transition-all">
+                                <i class="bi bi-telephone-outbound"></i> Fale com um Especialista
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ESTATÍSTICAS (STATISTICS) -->
+            <section class="py-16 bg-primary text-white px-4 relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-r from-primary-dark to-primary opacity-95"></div>
+                <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-8 relative z-10 text-center" id="stats-banner-container">
+                    <!-- Inserido dinamicamente pelo JS -->
+                </div>
+            </section>
+
+            <!-- EQUIPE -->
+            <section id="equipe-section" class="py-20 bg-background px-4">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center max-w-3xl mx-auto mb-16">
+                        <span class="text-secondary font-bold tracking-widest text-sm uppercase block mb-2" id="team-tag"></span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold font-display text-primary" id="team-title"></h2>
+                        <p class="text-gray mt-4" id="team-desc"></p>
+                        <div class="w-20 h-1 bg-secondary mx-auto mt-4 rounded-full"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="team-container">
+                        <!-- Inserido dinamicamente pelo JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ANTES E DEPOIS (INTERATIVO) -->
+            <section class="py-20 bg-white px-4">
+                <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Textos Esquerdo -->
+                    <div class="lg:col-span-5 space-y-6 text-center lg:text-left">
+                        <span class="text-secondary font-bold tracking-widest text-sm uppercase block" id="ba-tag"></span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold font-display text-primary leading-tight" id="ba-title"></h2>
+                        <p class="text-text leading-relaxed" id="ba-desc1"></p>
+                        <p class="text-gray text-sm leading-relaxed" id="ba-desc2"></p>
+                        <div class="inline-flex items-center gap-2 bg-slate-100 px-4 py-2 rounded-xl text-xs font-bold text-gray uppercase tracking-wider">
+                            <i class="bi bi-arrow-left-right text-secondary animate-pulse"></i> <span id="ba-interactive-tag"></span>
+                        </div>
+                    </div>
+
+                    <!-- Slider Interativo -->
+                    <div class="lg:col-span-7 flex justify-center">
+                        <div class="slider-container w-full max-w-[550px] aspect-[4/3] rounded-2xl border-4 border-slate-100 shadow-hover" id="before-after-slider">
+                            <!-- Imagem DEPOIS (Embaixo) -->
+                            <img id="ba-after-img" class="slider-after w-full h-full object-cover object-center" src="" alt="Depois">
+                            
+                            <!-- Imagem ANTES (Em cima, com clip) -->
+                            <div class="slider-before w-1/2 overflow-hidden absolute top-0 left-0 bottom-0 z-0 border-r border-white/50">
+                                <img id="ba-before-img" class="absolute top-0 left-0 w-full h-full object-cover object-center max-w-none" src="" alt="Antes" style="width: 550px;">
+                            </div>
+
+                            <!-- Controle Central -->
+                            <div class="slider-handle" style="left: 50%;">
+                                <div class="slider-button">
+                                    <i class="bi bi-arrow-left-right text-sm"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GALERIA DA CLÍNICA -->
+            <section class="py-16 bg-background px-4">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center max-w-3xl mx-auto mb-12">
+                        <span class="text-secondary font-bold tracking-widest text-sm uppercase block mb-2" id="gallery-tag"></span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold font-display text-primary" id="gallery-title"></h2>
+                        <p class="text-gray mt-2" id="gallery-desc"></p>
+                        <div class="w-20 h-1 bg-secondary mx-auto mt-4 rounded-full"></div>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="gallery-container">
+                        <!-- Inserido dinamicamente pelo JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- DEPOIMENTOS (TESTIMONIALS) -->
+            <section class="py-20 bg-white px-4">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center max-w-3xl mx-auto mb-16">
+                        <span class="text-secondary font-bold tracking-widest text-sm uppercase block mb-2" id="testimonials-tag"></span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold font-display text-primary" id="testimonials-title"></h2>
+                        <div class="w-20 h-1 bg-secondary mx-auto mt-4 rounded-full"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="testimonials-container">
+                        <!-- Inserido dinamicamente pelo JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ (PERGUNTAS FREQUENTES) -->
+            <section class="py-20 bg-background px-4">
+                <div class="max-w-4xl mx-auto">
+                    <div class="text-center mb-12">
+                        <span class="text-secondary font-bold tracking-widest text-sm uppercase block mb-2" id="faq-tag"></span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold font-display text-primary" id="faq-title"></h2>
+                        <div class="w-20 h-1 bg-secondary mx-auto mt-4 rounded-full"></div>
+                    </div>
+
+                    <div class="space-y-4" id="faq-container">
+                        <!-- Inserido dinamicamente pelo JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- LOCALIZAÇÃO & CONTATO -->
+            <section id="contato-section" class="py-20 bg-white px-4">
+                <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    <!-- Informações de Contato e Mapa (Esquerdo) -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="text-secondary font-bold tracking-widest text-sm uppercase block">Contato</span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold font-display text-primary leading-tight">Fale Conosco</h2>
+                        <p class="text-text leading-relaxed font-light">
+                            Estamos localizados em uma região de fácil acesso, com estacionamento privativo para total comodidade de nossos pacientes.
+                        </p>
+
+                        <!-- Dados de Contato -->
+                        <div class="space-y-4 pt-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-slate-50 border border-border flex items-center justify-center text-primary text-xl flex-shrink-0">
+                                    <i class="bi bi-geo-alt-fill"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-primary">Endereço</h4>
+                                    <p class="text-gray text-sm" id="contact-address-text"></p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-slate-50 border border-border flex items-center justify-center text-primary text-xl flex-shrink-0">
+                                    <i class="bi bi-telephone-fill"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-primary">Telefone / WhatsApp</h4>
+                                    <p class="text-gray text-sm" id="contact-phone-text"></p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-slate-50 border border-border flex items-center justify-center text-primary text-xl flex-shrink-0">
+                                    <i class="bi bi-envelope-fill"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-primary">Email de Atendimento</h4>
+                                    <p class="text-gray text-sm" id="contact-email-text"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mapa Incorporado -->
+                        <div class="rounded-2xl overflow-hidden border border-border shadow-premium h-64 relative mt-6">
+                            <iframe 
+                                id="contact-map"
+                                src="" 
+                                width="100%" 
+                                height="100%" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                    </div>
+
+                    <!-- Formulário de Contato Direto (Direito) -->
+                    <div class="lg:col-span-7 bg-background p-8 rounded-2xl border border-border shadow-premium">
+                        <h3 class="font-bold font-display text-2xl text-primary mb-2">Envie uma Mensagem</h3>
+                        <p class="text-gray text-sm mb-6">Ficou com alguma dúvida ou gostaria de solicitar mais informações? Preencha o formulário abaixo.</p>
+                        
+                        <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-text text-sm font-semibold mb-2" for="form-name">Seu Nome completo</label>
+                                    <input type="text" id="form-name" required class="w-full px-4 py-3 rounded-xl border border-border focus:outline-none focus:border-primary text-sm" placeholder="Ex: Roberto Silva">
+                                </div>
+                                <div>
+                                    <label class="block text-text text-sm font-semibold mb-2" for="form-tel">Telefone / WhatsApp</label>
+                                    <input type="tel" id="form-tel" required class="w-full px-4 py-3 rounded-xl border border-border focus:outline-none focus:border-primary text-sm" placeholder="Ex: (11) 99999-9999">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-text text-sm font-semibold mb-2" for="form-email">Seu E-mail principal</label>
+                                <input type="email" id="form-email" required class="w-full px-4 py-3 rounded-xl border border-border focus:outline-none focus:border-primary text-sm" placeholder="Ex: roberto@email.com">
+                            </div>
+
+                            <div>
+                                <label class="block text-text text-sm font-semibold mb-2" for="form-service">Especialidade Desejada</label>
+                                <select id="form-service" class="w-full px-4 py-3 rounded-xl border border-border focus:outline-none focus:border-primary text-sm">
+                                    <!-- Inserido dinamicamente pelo JS -->
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-text text-sm font-semibold mb-2" for="form-msg">Mensagem adicional (Opcional)</label>
+                                <textarea id="form-msg" rows="4" class="w-full px-4 py-3 rounded-xl border border-border focus:outline-none focus:border-primary text-sm" placeholder="Descreva brevemente sua necessidade ou dúvidas..."></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-primary hover:bg-primary-dark text-white font-bold py-4 rounded-xl shadow-premium transition-all flex items-center justify-center gap-2">
+                                <i class="bi bi-send-fill"></i> Enviar Mensagem
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- VIEW: BLOG -->
+        <div id="view-blog" class="hidden page-transition py-16 bg-background px-4">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-secondary font-bold tracking-widest text-sm uppercase block mb-2" id="blog-tag"></span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold font-display text-primary" id="blog-title"></h2>
+                    <p class="text-gray mt-4" id="blog-desc"></p>
+                    <div class="w-20 h-1 bg-secondary mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="blog-container">
+                    <!-- Inserido dinamicamente pelo JS -->
+                </div>
+
+                <div class="mt-12 text-center">
+                    <button onclick="navigateTo('home')" class="bg-primary hover:bg-primary-dark text-white px-8 py-3 rounded-xl font-bold transition-all shadow-premium">
+                        <i class="bi bi-house-door-fill mr-2"></i> Voltar para Início
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: POLÍTICA DE PRIVACIDADE -->
+        <div id="view-politica" class="hidden page-transition py-16 bg-white px-4">
+            <div class="max-w-4xl mx-auto space-y-6">
+                <h1 class="text-3xl md:text-4xl font-extrabold font-display text-primary border-b pb-4" id="legal-privacy-title"></h1>
+                <p class="text-sm text-gray">Última atualização: <span id="legal-privacy-date"></span></p>
+                
+                <div id="legal-privacy-content" class="space-y-4">
+                    <!-- Inserido dinamicamente pelo JS -->
+                </div>
+
+                <div class="pt-6">
+                    <button onclick="navigateTo('home')" class="bg-primary hover:bg-primary-dark text-white px-8 py-3 rounded-xl font-bold transition-all shadow-premium">
+                        Voltar para Início
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: TERMOS DE USO -->
+        <div id="view-termos" class="hidden page-transition py-16 bg-white px-4">
+            <div class="max-w-4xl mx-auto space-y-6">
+                <h1 class="text-3xl md:text-4xl font-extrabold font-display text-primary border-b pb-4" id="legal-terms-title"></h1>
+                <p class="text-sm text-gray">Última atualização: <span id="legal-terms-date"></span></p>
+
+                <div id="legal-terms-content" class="space-y-4">
+                    <!-- Inserido dinamicamente pelo JS -->
+                </div>
+
+                <div class="pt-6">
+                    <button onclick="navigateTo('home')" class="bg-primary hover:bg-primary-dark text-white px-8 py-3 rounded-xl font-bold transition-all shadow-premium">
+                        Voltar para Início
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- RODAPÉ (FOOTER) -->
+    <footer class="bg-primary text-white pt-16 pb-8 border-t border-primary-dark">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+            <!-- Coluna 1: Logo e Social (lg:col-span-4) -->
+            <div class="lg:col-span-4 space-y-6">
+                <a href="#home" onclick="navigateTo('home')" class="flex items-center gap-2 text-white font-display font-extrabold text-2xl">
+                    <div class="w-10 h-10 bg-secondary rounded-xl flex items-center justify-center text-white shadow-premium">
+                        <i class="bi" id="footer-logo-icon"></i>
+                    </div>
+                    <div>
+                        <span class="text-white" id="footer-logo-name-first"></span><span class="text-secondary" id="footer-logo-name-second"></span>
+                    </div>
+                </a>
+                <p class="text-slate-300 text-sm leading-relaxed font-light" id="footer-desc">
+                    <!-- Inserido dinamicamente -->
+                </p>
+                <div class="flex items-center gap-4" id="footer-socials">
+                    <!-- Inserido dinamicamente -->
+                </div>
+            </div>
+
+            <!-- Coluna 2: Links Rápidos (lg:col-span-2) -->
+            <div class="lg:col-span-2 space-y-4">
+                <h4 class="font-bold text-lg text-secondary font-display">Acesso Rápido</h4>
+                <ul class="space-y-2 text-sm text-slate-300">
+                    <li><a href="#home" onclick="navigateTo('home')" class="hover:text-white transition-colors">Início</a></li>
+                    <li><a href="#sobre-section" onclick="navigateTo('home', 'sobre-section')" class="hover:text-white transition-colors">Sobre Nós</a></li>
+                    <li><a href="#especialidades-section" onclick="navigateTo('home', 'especialidades-section')" class="hover:text-white transition-colors">Tratamentos</a></li>
+                    <li><a href="#equipe-section" onclick="navigateTo('home', 'equipe-section')" class="hover:text-white transition-colors">Equipe Médica</a></li>
+                    <li><a href="#blog" onclick="navigateTo('blog')" class="hover:text-white transition-colors">Nosso Blog</a></li>
+                    <li><a href="#contato-section" onclick="navigateTo('home', 'contato-section')" class="hover:text-white transition-colors">Fale Conosco</a></li>
+                </ul>
+            </div>
+
+            <!-- Coluna 3: Especialidades (lg:col-span-3) -->
+            <div class="lg:col-span-3 space-y-4">
+                <h4 class="font-bold text-lg text-secondary font-display">Especialidades</h4>
+                <ul class="space-y-2 text-sm text-slate-300" id="footer-specialties-links">
+                    <!-- Inserido dinamicamente -->
+                </ul>
+            </div>
+
+            <!-- Coluna 4: Contato (lg:col-span-3) -->
+            <div class="lg:col-span-3 space-y-4">
+                <h4 class="font-bold text-lg text-secondary font-display">Fale Direto</h4>
+                <div class="space-y-3 text-sm text-slate-300">
+                    <p class="flex items-center gap-2"><i class="bi bi-telephone-fill text-secondary"></i> <span id="footer-contact-phone"></span></p>
+                    <p class="flex items-center gap-2"><i class="bi bi-envelope-fill text-secondary"></i> <span id="footer-contact-email"></span></p>
+                    <p class="flex items-center gap-2"><i class="bi bi-geo-alt-fill text-secondary"></i> <span id="footer-contact-address"></span></p>
+                </div>
+                <div class="pt-2">
+                    <button onclick="openAppointmentModal()" class="w-full bg-secondary hover:bg-secondary/90 text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all shadow-premium">
+                        <i class="bi bi-calendar-check"></i> Agende Online Já
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Linha inferior (Políticas, Termos, LGPD e Direitos) -->
+        <div class="max-w-7xl mx-auto px-4 mt-16 pt-8 border-t border-white/10 text-center md:text-left">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+                <p>&copy; 2026 <span class="clinic-name-placeholder"></span>. Todos os direitos reservados.</p>
+                <div class="flex flex-wrap gap-4 justify-center">
+                    <a href="#politica" onclick="navigateTo('politica')" class="hover:text-white transition-colors">Política de Privacidade</a>
+                    <a href="#termos" onclick="navigateTo('termos')" class="hover:text-white transition-colors">Termos de Uso</a>
+                    <span>LGPD Atendida</span>
+                </div>
+                <p>Desenvolvido por <a href="https://velentrix.com" target="_blank" class="text-secondary font-semibold hover:underline">Velentrix Sites</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAIS E POPUPS INTERATIVOS -->
+
+    <!-- 1. Modal de Agendamento Inteligente -->
+    <div id="appointment-modal" class="fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl border border-border max-w-lg w-full p-6 md:p-8 relative shadow-hover">
+            <button onclick="closeAppointmentModal()" class="absolute top-4 right-4 text-gray hover:text-primary text-xl" aria-label="Fechar Modal">
+                <i class="bi bi-x-circle-fill"></i>
+            </button>
+            <div class="text-center mb-6">
+                <h3 class="font-bold font-display text-2xl text-primary">Agendar Consulta</h3>
+                <p class="text-gray text-xs mt-1">Preencha rapidamente para gerar seu comprovante de agendamento via WhatsApp.</p>
+            </div>
+            
+            <form id="modal-scheduler-form" onsubmit="handleSchedulerSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-text text-xs font-bold mb-1" for="modal-name">Nome Completo</label>
+                    <input type="text" id="modal-name" required class="w-full px-4 py-3 rounded-xl border border-border focus:outline-none focus:border-primary text-sm" placeholder="Ex: Lucas Mendes">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-text text-xs font-bold mb-1" for="modal-date">Melhor Data</label>
+                        <input type="date" id="modal-date" required class="w-full px-4 py-3 rounded-xl border border-border focus:outline-none focus:border-primary text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-text text-xs font-bold mb-1" for="modal-period">Melhor Turno</label>
+                        <select id="modal-period" class="w-full px-4 py-3 rounded-xl border border-border focus:outline-none focus:border-primary text-sm">
+                            <option value="Manhã (8h às 12h)">Manhã</option>
+                            <option value="Tarde (12h às 18h)">Tarde</option>
+                            <option value="Noite (18h às 20h)">Noite</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-text text-xs font-bold mb-1" for="modal-service">Tratamento de Interesse</label>
+                    <select id="modal-service" class="w-full px-4 py-3 rounded-xl border border-border focus:outline-none focus:border-primary text-sm">
+                        <!-- Inserido dinamicamente pelo JS -->
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-4 rounded-xl shadow-premium transition-all flex items-center justify-center gap-2">
+                    <i class="bi bi-whatsapp"></i> Confirmar e Enviar no WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Modal do Leitor de Artigos do Blog (SPA) -->
+    <div id="article-modal" class="fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl border border-border max-w-2xl w-full p-6 md:p-8 relative shadow-hover max-h-[85vh] overflow-y-auto">
+            <button onclick="closeArticleModal()" class="absolute top-4 right-4 text-gray hover:text-primary text-xl">
+                <i class="bi bi-x-circle-fill"></i>
+            </button>
+            <div id="article-content" class="space-y-4">
+                <!-- Inserido dinamicamente via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Modal de Visualização da Galeria de Fotos -->
+    <div id="gallery-modal" class="fixed inset-0 z-50 bg-black/90 hidden items-center justify-center p-4">
+        <button onclick="closeGalleryModal()" class="absolute top-6 right-6 text-white text-3xl hover:text-secondary focus:outline-none">
+            <i class="bi bi-x-lg"></i>
+        </button>
+        <button onclick="changeGalleryImage(-1)" class="absolute left-4 text-white text-4xl hover:text-secondary focus:outline-none">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+        <div class="max-w-4xl max-h-[80vh] flex items-center justify-center">
+            <img id="gallery-img-large" class="max-w-full max-h-[75vh] object-contain rounded-xl" src="" alt="Ampliada">
+        </div>
+        <button onclick="changeGalleryImage(1)" class="absolute right-4 text-white text-4xl hover:text-secondary focus:outline-none">
+            <i class="bi bi-chevron-right"></i>
+        </button>
+    </div>
+
+    <!-- 4. Notificação Toast Customizada (Substituta segura de alerts) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-primary border-l-4 border-secondary text-white px-6 py-4 rounded-xl shadow-hover hidden transition-all duration-300">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-lg" id="toast-icon">
+                <i class="bi bi-info-circle-fill"></i>
+            </div>
+            <div>
+                <p class="font-bold text-sm" id="toast-title">Mensagem</p>
+                <p class="text-xs text-slate-200 mt-0.5" id="toast-message">Texto da notificação.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- COMPORTAMENTOS JAVASCRIPT -->
+    <script>
+        let currentGalleryIndex = 0;
+
+        /**
+         * FUNÇÃO DE SEGURANÇA (NOVA):
+         * Impede que o JavaScript "quebre" caso algum elemento HTML não seja encontrado.
+         * Muito útil caso você remova uma seção do HTML, o resto continua funcionando perfeitamente.
+         */
+        function safeSet(elementId, property, value) {
+            const el = document.getElementById(elementId);
+            if (el) {
+                if (property === 'text') el.innerText = value;
+                else if (property === 'html') el.innerHTML = value;
+                else if (property === 'src') el.src = value;
+                else if (property === 'href') el.href = value;
+                else if (property === 'class') el.className = value;
+            } else {
+                console.warn(`[Aviso] Elemento com ID '${elementId}' não encontrado. Ignorando alteração.`);
+            }
+        }
+
+        // Função de Inicialização do App
+        function initApp() {
+            try {
+                // Nome das logos e icones
+                const firstPart = clinicData.name.split(' ')[0] || "";
+                const secondPart = clinicData.name.split(' ').slice(1).join(' ') || "";
+                
+                safeSet('header-logo-name-first', 'text', firstPart);
+                safeSet('header-logo-name-second', 'text', secondPart);
+                safeSet('footer-logo-name-first', 'text', firstPart);
+                safeSet('footer-logo-name-second', 'text', secondPart);
+
+                safeSet('header-logo-icon', 'class', `bi ${clinicData.logoIcon}`);
+                safeSet('footer-logo-icon', 'class', `bi ${clinicData.logoIcon}`);
+
+                // Nome da clínica em placeholders estruturais
+                document.querySelectorAll('.clinic-name-placeholder').forEach(el => {
+                    el.innerText = clinicData.name;
+                });
+
+                // Top Bar e Contatos
+                safeSet('top-phone', 'href', clinicData.contact.phoneLink);
+                safeSet('top-phone-text', 'text', clinicData.contact.phone);
+                safeSet('top-whatsapp', 'href', `https://wa.me/${clinicData.contact.whatsapp}`);
+                safeSet('top-hours', 'text', clinicData.contact.hours);
+
+                // Redes Sociais do Topo e Footer
+                const socialHtml = `
+                    <a href="${clinicData.contact.social.instagram}" target="_blank" class="hover:text-secondary transition-colors text-base" aria-label="Acesse o Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="${clinicData.contact.social.facebook}" target="_blank" class="hover:text-secondary transition-colors text-base" aria-label="Acesse o Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="${clinicData.contact.social.linkedin}" target="_blank" class="hover:text-secondary transition-colors text-base" aria-label="Acesse o LinkedIn"><i class="bi bi-linkedin"></i></a>
+                `;
+                safeSet('top-socials', 'html', socialHtml);
+
+                const footerSocialHtml = `
+                    <a href="${clinicData.contact.social.instagram}" target="_blank" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-secondary flex items-center justify-center text-lg transition-colors"><i class="bi bi-instagram"></i></a>
+                    <a href="${clinicData.contact.social.facebook}" target="_blank" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-secondary flex items-center justify-center text-lg transition-colors"><i class="bi bi-facebook"></i></a>
+                    <a href="${clinicData.contact.social.linkedin}" target="_blank" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-secondary flex items-center justify-center text-lg transition-colors"><i class="bi bi-linkedin"></i></a>
+                    <a href="${clinicData.contact.social.youtube}" target="_blank" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-secondary flex items-center justify-center text-lg transition-colors"><i class="bi bi-youtube"></i></a>
+                `;
+                safeSet('footer-socials', 'html', footerSocialHtml);
+
+                // Hero Section
+                safeSet('hero-bg-img', 'src', clinicData.hero.bgImage);
+                safeSet('hero-featured-img', 'src', clinicData.hero.featuredImage);
+                safeSet('hero-google-rating', 'text', clinicData.hero.googleRating);
+                safeSet('hero-title', 'text', clinicData.hero.title);
+                safeSet('hero-desc', 'text', clinicData.hero.description);
+                safeSet('hero-card-booking-title', 'text', clinicData.hero.cardEasyBooking.title);
+                safeSet('hero-card-booking-sub', 'text', clinicData.hero.cardEasyBooking.subtitle);
+                safeSet('hero-card-tech-title', 'text', clinicData.hero.cardTech.title);
+                safeSet('hero-card-tech-sub', 'text', clinicData.hero.cardTech.subtitle);
+
+                // Stats do Hero
+                const statsHtml = clinicData.hero.stats.map(s => `
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center text-secondary"><i class="bi ${s.icon}"></i></div>
+                        <div class="text-left">
+                            <p class="font-bold text-lg leading-none">${s.value}</p>
+                            <p class="text-xs text-slate-300">${s.label}</p>
+                        </div>
+                    </div>
+                `).join('');
+                safeSet('hero-stats-container', 'html', statsHtml);
+
+                // Diferenciais
+                safeSet('diffs-tag', 'text', clinicData.differentials.tag);
+                safeSet('diffs-title', 'text', clinicData.differentials.title);
+                const diffsHtml = clinicData.differentials.items.map(item => `
+                    <div class="bg-background p-8 rounded-2xl border border-border shadow-premium transition-all duration-300 hover:shadow-hover hover:-translate-y-2 group">
+                        <div class="w-14 h-14 bg-primary text-white rounded-xl flex items-center justify-center text-2xl mb-6 shadow-premium group-hover:bg-secondary transition-colors duration-300">
+                            <i class="bi ${item.icon}"></i>
+                        </div>
+                        <h3 class="font-bold font-display text-xl text-primary mb-3">${item.title}</h3>
+                        <p class="text-gray text-sm leading-relaxed">${item.desc}</p>
+                    </div>
+                `).join('');
+                safeSet('diffs-container', 'html', diffsHtml);
+
+                // Especialidades
+                safeSet('specs-tag', 'text', clinicData.specialties.tag);
+                safeSet('specs-title', 'text', clinicData.specialties.title);
+                safeSet('specs-desc', 'text', clinicData.specialties.desc);
+                const specsHtml = clinicData.specialties.items.map(item => `
+                    <div class="bg-white rounded-2xl border border-border overflow-hidden shadow-premium group transition-all duration-300 hover:shadow-hover hover:-translate-y-2">
+                        <div class="h-48 overflow-hidden relative">
+                            <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="${item.image}" alt="${item.title}" onerror="this.src='https://placehold.co/600x400/0B4D8C/FFFFFF?text=Tratamento'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent flex items-end p-6">
+                                <span class="bg-secondary text-white text-xs font-bold px-3 py-1 rounded-full uppercase">${item.category}</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold font-display text-xl text-primary mb-3">${item.title}</h3>
+                            <p class="text-gray text-sm leading-relaxed mb-6">${item.desc}</p>
+                            <button onclick="openAppointmentModal('${item.title}')" class="text-primary font-bold hover:text-secondary flex items-center gap-2 text-sm transition-colors group-hover:translate-x-1 duration-200">
+                                Saiba mais e Agendar <i class="bi bi-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+                safeSet('specs-container', 'html', specsHtml);
+
+                // Alimentar Options do Form de Contato e Agendamento dinamicamente
+                const optionsHtml = `
+                    <option value="Dúvida Geral">Gostaria de tirar uma dúvida geral</option>
+                    ${clinicData.specialties.items.map(item => `<option value="${item.title}">${item.title}</option>`).join('')}
+                `;
+                safeSet('form-service', 'html', optionsHtml);
+                safeSet('modal-service', 'html', optionsHtml);
+
+                // Sobre Nós
+                safeSet('about-img', 'src', clinicData.about.image);
+                safeSet('about-tag', 'text', clinicData.about.tag);
+                safeSet('about-title', 'text', clinicData.about.title);
+                safeSet('about-descs', 'html', `
+                    <p class="text-text leading-relaxed">${clinicData.about.desc1}</p>
+                    <p class="text-gray text-sm leading-relaxed">${clinicData.about.desc2}</p>
+                `);
+                
+                // Forçar aba Missão carregar dados iniciais do JS
+                switchTab('missao');
+
+                // Estatísticas Rápidas
+                const statsBannerHtml = clinicData.statsBanner.map(stat => `
+                    <div class="space-y-2">
+                        <div class="text-3xl md:text-5xl font-extrabold font-display text-secondary" id="${stat.id}">${stat.value}</div>
+                        <p class="text-xs md:text-sm text-slate-300 font-medium uppercase tracking-wider">${stat.label}</p>
+                    </div>
+                `).join('');
+                safeSet('stats-banner-container', 'html', statsBannerHtml);
+
+                // Equipe
+                safeSet('team-tag', 'text', clinicData.team.tag);
+                safeSet('team-title', 'text', clinicData.team.title);
+                safeSet('team-desc', 'text', clinicData.team.desc);
+                const teamHtml = clinicData.team.members.map(member => `
+                    <div class="bg-white rounded-2xl border border-border overflow-hidden shadow-premium group transition-all duration-300 hover:shadow-hover hover:-translate-y-2">
+                        <div class="h-72 overflow-hidden relative">
+                            <img src="${member.image}" alt="${member.name}" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110" onerror="this.src='https://placehold.co/400x500/0B4D8C/FFFFFF?text=Especialista'">
+                            <div class="absolute bottom-4 right-4 bg-primary text-white p-2.5 rounded-xl flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-md">
+                                <a href="${member.instagram}" target="_blank" class="hover:text-secondary"><i class="bi bi-instagram"></i></a>
+                                <a href="${member.linkedin}" target="_blank" class="hover:text-secondary"><i class="bi bi-linkedin"></i></a>
+                            </div>
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="font-bold font-display text-lg text-primary">${member.name}</h3>
+                            <p class="text-secondary text-sm font-semibold mb-2">${member.role}</p>
+                            <p class="text-xs text-gray border-t border-slate-100 pt-3">${member.cro}</p>
+                        </div>
+                    </div>
+                `).join('');
+                safeSet('team-container', 'html', teamHtml);
+
+                // Antes e Depois
+                safeSet('ba-tag', 'text', clinicData.beforeAfter.tag);
+                safeSet('ba-title', 'text', clinicData.beforeAfter.title);
+                safeSet('ba-desc1', 'text', clinicData.beforeAfter.desc1);
+                safeSet('ba-desc2', 'text', clinicData.beforeAfter.desc2);
+                safeSet('ba-interactive-tag', 'text', clinicData.beforeAfter.interactiveTag);
+                safeSet('ba-before-img', 'src', clinicData.beforeAfter.beforeImage);
+                safeSet('ba-after-img', 'src', clinicData.beforeAfter.afterImage);
+
+                // Galeria
+                safeSet('gallery-tag', 'text', clinicData.gallery.tag);
+                safeSet('gallery-title', 'text', clinicData.gallery.title);
+                safeSet('gallery-desc', 'text', clinicData.gallery.desc);
+                const galleryHtml = clinicData.gallery.images.map((imgUrl, index) => `
+                    <div class="rounded-2xl overflow-hidden shadow-premium group h-48 md:h-60 relative cursor-pointer" onclick="openGalleryModal(${index})">
+                        <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="${imgUrl}" alt="Estrutura" onerror="this.src='https://placehold.co/600x400/0B4D8C/FFFFFF?text=Clinica'">
+                        <div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300 text-white text-3xl"><i class="bi bi-plus-circle"></i></div>
+                    </div>
+                `).join('');
+                safeSet('gallery-container', 'html', galleryHtml);
+
+                // Depoimentos
+                safeSet('testimonials-tag', 'text', clinicData.testimonials.tag);
+                safeSet('testimonials-title', 'text', clinicData.testimonials.title);
+                const testimonialsHtml = clinicData.testimonials.items.map(t => `
+                    <div class="bg-background p-8 rounded-2xl border border-border shadow-premium relative">
+                        <i class="bi bi-quote text-5xl text-secondary/20 absolute top-4 right-6"></i>
+                        <div class="flex items-center gap-4 mb-6">
+                            <img class="w-14 h-14 rounded-full border-2 border-primary object-cover" src="${t.image}" alt="${t.name}" onerror="this.src='https://placehold.co/150x150/0B4D8C/FFFFFF?text=M'">
+                            <div>
+                                <h4 class="font-bold text-primary font-display">${t.name}</h4>
+                                <p class="text-xs text-gray">${t.role}</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-1 text-yellow-400 mb-4">
+                            ${Array(t.rating).fill('<i class="bi bi-star-fill"></i>').join('')}
+                        </div>
+                        <p class="text-text text-sm leading-relaxed font-light">${t.text}</p>
+                    </div>
+                `).join('');
+                safeSet('testimonials-container', 'html', testimonialsHtml);
+
+                // FAQ
+                safeSet('faq-tag', 'text', clinicData.faq.tag);
+                safeSet('faq-title', 'text', clinicData.faq.title);
+                const faqHtml = clinicData.faq.items.map((item, index) => {
+                    const id = index + 1;
+                    return `
+                        <div class="bg-white border border-border rounded-xl overflow-hidden shadow-premium">
+                            <button class="w-full text-left p-6 font-bold text-primary flex justify-between items-center focus:outline-none" onclick="toggleFaq(${id})">
+                                <span>${item.question}</span>
+                                <i class="bi bi-plus-lg text-secondary transition-transform duration-300" id="faq-icon-${id}"></i>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out" id="faq-answer-${id}">
+                                <p class="p-6 pt-0 text-text text-sm leading-relaxed border-t border-slate-50 font-light">
+                                    ${item.answer}
+                                </p>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                safeSet('faq-container', 'html', faqHtml);
+
+                // Contatos no Formulário e Mapa
+                safeSet('contact-address-text', 'text', clinicData.contact.address);
+                safeSet('contact-phone-text', 'text', `${clinicData.contact.phone} / WhatsApp`);
+                safeSet('contact-email-text', 'text', clinicData.contact.email);
+                safeSet('contact-map', 'src', clinicData.contact.googleMapsIframe);
+
+                // Footer Direto
+                safeSet('footer-desc', 'text', `Oferecendo odontologia digital avançada, diagnósticos rápidos e soluções estéticas integradas com carinho, dedicação e biossegurança na clínica ${clinicData.name}.`);
+                safeSet('footer-contact-phone', 'text', clinicData.contact.phone);
+                safeSet('footer-contact-email', 'text', clinicData.contact.email);
+                safeSet('footer-contact-address', 'text', clinicData.contact.address);
+
+                // Rodapé Especialidades
+                const footerLinksHtml = clinicData.specialties.items.slice(0, 5).map(item => `
+                    <li><a href="#especialidades-section" onclick="navigateTo('home', 'especialidades-section')" class="hover:text-white transition-colors">${item.title}</a></li>
+                `).join('');
+                safeSet('footer-specialties-links', 'html', footerLinksHtml);
+
+                // Blog
+                safeSet('blog-tag', 'text', clinicData.blog.tag);
+                safeSet('blog-title', 'text', clinicData.blog.title);
+                safeSet('blog-desc', 'text', clinicData.blog.desc);
+                const blogHtml = Object.keys(clinicData.blog.articles).map(key => {
+                    const article = clinicData.blog.articles[key];
+                    return `
+                        <article class="bg-white rounded-2xl border border-border overflow-hidden shadow-premium group flex flex-col h-full">
+                            <div class="h-48 overflow-hidden relative">
+                                <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="${article.image}" alt="${article.title}" onerror="this.src='https://placehold.co/600x400/0B4D8C/FFFFFF?text=Blog'">
+                            </div>
+                            <div class="p-6 flex flex-col flex-grow justify-between">
+                                <div>
+                                    <span class="text-secondary text-xs font-bold uppercase tracking-wider block mb-2">${article.category}</span>
+                                    <h3 class="font-bold font-display text-lg text-primary mb-3">${article.title}</h3>
+                                    <p class="text-gray text-sm leading-relaxed mb-6 font-light">${article.shortDesc}</p>
+                                </div>
+                                <button onclick="readArticle('${key}')" class="text-primary font-bold hover:text-secondary flex items-center gap-2 text-sm mt-auto self-start">
+                                    Ler Artigo Completo <i class="bi bi-arrow-right"></i>
+                                </button>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+                safeSet('blog-container', 'html', blogHtml);
+
+                // Legal Sections (Com proteção contra campos undefined)
+                if (clinicData.legal) {
+                    if (clinicData.legal.politica) {
+                        safeSet('legal-privacy-title', 'text', clinicData.legal.politica.title || "");
+                        safeSet('legal-privacy-date', 'text', clinicData.legal.politica.date || "");
+                        safeSet('legal-privacy-content', 'html', clinicData.legal.politica.text || "");
+                    }
+                    if (clinicData.legal.termos) {
+                        safeSet('legal-terms-title', 'text', clinicData.legal.termos.title || "");
+                        safeSet('legal-terms-date', 'text', clinicData.legal.termos.date || "");
+                        safeSet('legal-terms-content', 'html', clinicData.legal.termos.text || "");
+                    }
+                }
+
+            } catch (err) {
+                console.error("Erro na carga inicial do App Data: ", err);
+            }
+        }
+
+        // Comportamento do Header Encolhendo no Scroll (Agora protegido)
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('main-header');
+            const topBar = document.getElementById('top-bar');
+            if(header && topBar) {
+                if (window.scrollY > 50) {
+                    header.classList.add('py-2', 'shadow-md');
+                    header.classList.remove('py-4');
+                    topBar.classList.add('opacity-0', '-translate-y-full');
+                    topBar.style.height = '0px';
+                    topBar.style.padding = '0px';
+                } else {
+                    header.classList.add('py-4');
+                    header.classList.remove('py-2', 'shadow-md');
+                    topBar.classList.remove('opacity-0', '-translate-y-full');
+                    topBar.style.height = 'auto';
+                    topBar.style.padding = '0.5rem 1rem';
+                }
+            }
+        });
+
+        // Comportamento do Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        if(mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                toggleMobileMenu();
+            });
+        }
+
+        function toggleMobileMenu() {
+            if(!mobileMenu || !menuIcon) return;
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.classList.add('bi-list');
+                menuIcon.classList.remove('bi-x-lg');
+            } else {
+                menuIcon.classList.remove('bi-list');
+                menuIcon.classList.add('bi-x-lg');
+            }
+        }
+
+        // Roteador SPA Simples para transições suaves
+        function navigateTo(viewId, targetSectionId = null) {
+            const views = ['view-home', 'view-blog', 'view-politica', 'view-termos'];
+            
+            views.forEach(view => {
+                const element = document.getElementById(view);
+                if (element) {
+                    if (view === `view-${viewId}`) {
+                        element.classList.remove('hidden');
+                        element.style.opacity = '1';
+                    } else {
+                        element.classList.add('hidden');
+                        element.style.opacity = '0';
+                    }
+                }
+            });
+
+            window.scrollTo({ top: 0 });
+
+            if (targetSectionId) {
+                setTimeout(() => {
+                    const section = document.getElementById(targetSectionId);
+                    if (section) {
+                        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }, 310);
+            }
+        }
+
+        // Sistema de Abas sobre Nós
+        function switchTab(tabKey) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-primary', 'border-primary');
+                btn.classList.add('text-gray', 'border-transparent');
+            });
+
+            const activeBtn = document.getElementById(`tab-${tabKey}`);
+            if (activeBtn) {
+                activeBtn.classList.add('text-primary', 'border-primary');
+                activeBtn.classList.remove('text-gray', 'border-transparent');
+            }
+
+            const tabContent = document.getElementById('tab-content');
+            if(tabContent) {
+                tabContent.style.opacity = '0';
+                setTimeout(() => {
+                    tabContent.innerHTML = `<p class="text-text font-medium text-sm leading-relaxed">${clinicData.about.tabs[tabKey] || ""}</p>`;
+                    tabContent.style.opacity = '1';
+                }, 150);
+            }
+        }
+
+        // FAQ Acordeão Toggles
+        function toggleFaq(id) {
+            const answer = document.getElementById(`faq-answer-${id}`);
+            const icon = document.getElementById(`faq-icon-${id}`);
+            if(!answer || !icon) return;
+
+            if (answer.style.maxHeight && answer.style.maxHeight !== '0px') {
+                answer.style.maxHeight = '0px';
+                icon.classList.remove('rotate-45');
+                icon.classList.add('bi-plus-lg');
+                icon.classList.remove('bi-x-lg');
+            } else {
+                document.querySelectorAll('[id^="faq-answer-"]').forEach(ans => ans.style.maxHeight = '0px');
+                document.querySelectorAll('[id^="faq-icon-"]').forEach(i => {
+                    i.classList.remove('rotate-45');
+                    i.classList.remove('bi-x-lg');
+                    i.classList.add('bi-plus-lg');
+                });
+
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+                icon.classList.add('rotate-45');
+                icon.classList.remove('bi-plus-lg');
+                icon.classList.add('bi-x-lg');
+            }
+        }
+
+        // Modal de Agendamento
+        function openAppointmentModal(specialtyName = "") {
+            const modal = document.getElementById('appointment-modal');
+            const selectEl = document.getElementById('modal-service');
+            
+            if(!modal) return;
+
+            if (specialtyName && selectEl) {
+                for (let i = 0; i < selectEl.options.length; i++) {
+                    if (selectEl.options[i].value === specialtyName) {
+                        selectEl.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAppointmentModal() {
+            const modal = document.getElementById('appointment-modal');
+            if(modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // Submissão de Formulário Integrada ao WhatsApp
+        function handleSchedulerSubmit(event) {
+            event.preventDefault();
+            
+            const nameEl = document.getElementById('modal-name');
+            const dateEl = document.getElementById('modal-date');
+            const periodEl = document.getElementById('modal-period');
+            const serviceEl = document.getElementById('modal-service');
+
+            if(!nameEl || !dateEl || !periodEl || !serviceEl) return;
+
+            const name = nameEl.value;
+            const dateValue = dateEl.value;
+            const period = periodEl.value;
+            const service = serviceEl.value;
+
+            const formattedDate = dateValue.split('-').reverse().join('/');
+
+            const message = `Olá, ${clinicData.name}! Gostaria de agendar uma consulta:\n\n` +
+                            `👤 *Nome:* ${name}\n` +
+                            `📅 *Sugestão de Data:* ${formattedDate}\n` +
+                            `⏰ *Melhor Turno:* ${period}\n` +
+                            `🦷 *Tratamento:* ${service}`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${clinicData.contact.whatsapp}?text=${encodedMessage}`;
+
+            window.open(whatsappUrl, '_blank');
+            closeAppointmentModal();
+            showToast("Sucesso!", "Sua intenção de agendamento foi gerada. Conclua o envio no WhatsApp!", "bi-whatsapp");
+        }
+
+        // Submissão do Formulário de Contato tradicional (Simulado)
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const nameEl = document.getElementById('form-name');
+            const serviceEl = document.getElementById('form-service');
+            
+            if(nameEl && serviceEl) {
+                const name = nameEl.value;
+                const service = serviceEl.value;
+                showToast("Mensagem Enviada!", `Olá ${name}, recebemos seu interesse sobre ${service}. Nossa equipe responderá em minutos no WhatsApp!`, "bi-check-circle-fill");
+                document.getElementById('contact-form').reset();
+            }
+        }
+
+        // Toast de Notificação Premium
+        function showToast(title, message, iconClass = "bi-info-circle-fill") {
+            const toast = document.getElementById('toast');
+            if(!toast) return;
+
+            safeSet('toast-title', 'text', title);
+            safeSet('toast-message', 'text', message);
+            safeSet('toast-icon', 'html', `<i class="bi ${iconClass}"></i>`);
+
+            toast.classList.remove('hidden');
+            toast.style.opacity = '1';
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 6000);
+        }
+
+        // Leitura de Artigos do Blog (Modais dinâmicos)
+        function readArticle(articleKey) {
+            const article = clinicData.blog.articles[articleKey];
+            if (!article) return;
+
+            const htmlContent = `
+                <div class="rounded-xl overflow-hidden h-60 mb-4">
+                    <img class="w-full h-full object-cover" src="${article.image}" alt="${article.title}">
+                </div>
+                <span class="bg-secondary/20 text-primary text-xs font-bold px-3 py-1 rounded-full uppercase">${article.category}</span>
+                <h2 class="text-2xl font-bold text-primary font-display mt-2">${article.title}</h2>
+                <div class="text-text leading-relaxed space-y-4 pt-4 border-t border-slate-100 font-light">
+                    ${article.text}
+                </div>
+                <div class="pt-6 border-t border-slate-100 flex justify-end">
+                    <button onclick="closeArticleModal()" class="bg-primary hover:bg-primary-dark text-white px-6 py-2.5 rounded-xl font-bold text-sm">
+                        Fechar Leitura
+                    </button>
+                </div>
+            `;
+            
+            safeSet('article-content', 'html', htmlContent);
+
+            const modal = document.getElementById('article-modal');
+            if(modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeArticleModal() {
+            const modal = document.getElementById('article-modal');
+            if(modal) modal.classList.add('hidden');
+        }
+
+        // Galeria de Fotos Popup
+        function openGalleryModal(index) {
+            currentGalleryIndex = index;
+            const modal = document.getElementById('gallery-modal');
+            if(!modal) return;
+
+            safeSet('gallery-img-large', 'src', clinicData.gallery.images[currentGalleryIndex]);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeGalleryModal() {
+            const modal = document.getElementById('gallery-modal');
+            if(modal) modal.classList.add('hidden');
+        }
+
+        function changeGalleryImage(direction) {
+            currentGalleryIndex += direction;
+            if (currentGalleryIndex >= clinicData.gallery.images.length) currentGalleryIndex = 0;
+            if (currentGalleryIndex < 0) currentGalleryIndex = clinicData.gallery.images.length - 1;
+
+            const img = document.getElementById('gallery-img-large');
+            if(img) {
+                img.style.opacity = '0';
+                setTimeout(() => {
+                    img.src = clinicData.gallery.images[currentGalleryIndex];
+                    img.style.opacity = '1';
+                }, 150);
+            }
+        }
+
+        // Slider Antes e Depois Interativo
+        const slider = document.getElementById('before-after-slider');
+        if (slider) {
+            const handle = slider.querySelector('.slider-handle');
+            const beforeImgContainer = slider.querySelector('.slider-before');
+            const beforeImg = beforeImgContainer.querySelector('img');
+
+            const setPosition = (x) => {
+                const rect = slider.getBoundingClientRect();
+                let position = ((x - rect.left) / rect.width) * 100;
+                
+                if (position < 0) position = 0;
+                if (position > 100) position = 100;
+
+                handle.style.left = `${position}%`;
+                beforeImgContainer.style.width = `${position}%`;
+                beforeImg.style.width = `${rect.width}px`;
+            };
+
+            const onMove = (e) => {
+                const x = e.touches ? e.touches[0].clientX : e.clientX;
+                setPosition(x);
+            };
+
+            const startDrag = () => {
+                window.addEventListener('mousemove', onMove);
+                window.addEventListener('touchmove', onMove);
+            };
+
+            const stopDrag = () => {
+                window.removeEventListener('mousemove', onMove);
+                window.removeEventListener('touchmove', onMove);
+            };
+
+            slider.addEventListener('mousedown', (e) => {
+                startDrag();
+                onMove(e);
+            });
+            slider.addEventListener('touchstart', (e) => {
+                startDrag();
+                onMove(e);
+            });
+
+            window.addEventListener('mouseup', stopDrag);
+            window.addEventListener('touchend', stopDrag);
+
+            window.addEventListener('resize', () => {
+                const rect = slider.getBoundingClientRect();
+                if(beforeImg) beforeImg.style.width = `${rect.width}px`;
+            });
+            
+            setTimeout(() => {
+                const rect = slider.getBoundingClientRect();
+                if(beforeImg) beforeImg.style.width = `${rect.width}px`;
+            }, 100);
+        }
+
+        // Inicialização Global assim que o documento carregar
+        document.addEventListener('DOMContentLoaded', () => {
+            initApp();
+            showToast("Seja Bem-vindo!", `Confira as novidades e tratamentos da clínica ${clinicData.name}.`, "bi-heart-pulse-fill");
+        });
+    </script>
+</body>
+</html>
